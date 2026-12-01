@@ -52,6 +52,7 @@ export const releases = [
 ].map(([title, type, year]) => ({ title, type, year }));
 
 export const videos = [
+  { id: 'XN02vmrlemE', kind: 'Interview', title: 'Max Prodigy on Royal FM' },
   { id: 'mAYv9ZPhcg4', kind: 'Music video', title: 'Africa Is Calling (feat. Mosee)' },
   { id: '-OS4jnoMEtM', kind: 'Lyric video', title: 'Sankara' },
   { id: 'ZTiL-0Pbp-I', kind: 'Official audio · LEVITATE EP', title: 'Happiness Is Free (feat. ALU Choir & SIRYUS A.M)' },
