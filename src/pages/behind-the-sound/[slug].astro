@@ -1,0 +1,108 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import { links, site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('stories');
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story, all: stories } }));
+}
+
+const { story, all } = Astro.props;
+const d = story.data;
+const { Content } = await render(story);
+const next = all.find((s) => s.id === d.next);
+const url = new URL(`/behind-the-sound/${story.id}/`, site.url).href;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `Behind the Sound: ${d.title}`,
+    description: d.description,
+    image: new URL(d.image, site.url).href,
+    url,
+    author: { '@type': 'Person', name: 'Max Prodigy', url: site.url },
+    about: {
+      '@type': 'MusicRecording',
+      name: d.title,
+      byArtist: { '@type': 'MusicGroup', name: 'Max Prodigy', '@id': `${site.url}/#artist` },
+      datePublished: d.released,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Behind the Sound', item: `${site.url}/behind-the-sound/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base
+  title={`${d.title}: Behind the Sound | Max Prodigy`}
+  description={d.description}
+  image={`/og/${story.id}.png`}
+  type="article"
+  current="bts"
+  schema={schema}
+>
+  <section class="story-hero" style={`background: ${d.heroBg}; color: ${d.heroText}`} aria-labelledby="title">
+    <div class="story-hero__inner">
+      <div class="story-hero__main">
+        <p class="num">Behind the Sound #{String(d.number).padStart(2, '0')}</p>
+        <h1 id="title" class="display">{d.title}</h1>
+        <p class="tag">{d.tagline}</p>
+      </div>
+      <dl>
+        {d.details.map((item) => (
+          <div><dt>{item.label}</dt><dd>{item.value}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap story-cover">
+    <img
+      src={d.image}
+      alt={d.imageAlt}
+      style={`object-position: ${d.imagePosition};${d.grayscale ? ' filter: grayscale(1);' : ''}`}
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="wrap listen">
+    <div class="listen__bar">
+      <p>{d.title} · Max Prodigy</p>
+      <a class="pill pill--accent" href={links.spotify}>Listen on Spotify</a>
+      <a class="pill" href={links.appleMusic}>Apple Music</a>
+    </div>
+  </div>
+
+  <article class="prose">
+    <Content />
+    {d.youtube && (
+      <>
+        <h3>Watch</h3>
+        <h2>See it</h2>
+        <YouTube id={d.youtube} title={d.youtubeLabel ?? d.title} />
+      </>
+    )}
+  </article>
+
+  <section class="wrap story-foot" aria-label="Credits and more stories">
+    <div class="credits">
+      <h2>Credits</h2>
+      <ul>{d.credits.map((c) => <li>{c}</li>)}</ul>
+    </div>
+    {next && (
+      <a class="next" href={`/behind-the-sound/${next.id}/`}>
+        <span class="eyebrow">Next story</span>
+        <span class="display">{next.data.title}</span>
+      </a>
+    )}
+  </section>
+</Base>

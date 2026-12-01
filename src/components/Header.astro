@@ -1,0 +1,21 @@
+---
+import Wordmark from './Wordmark.astro';
+import { links } from '../data/site';
+interface Props { current?: 'home' | 'bts' }
+const { current = 'home' } = Astro.props;
+---
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a href="/" class="logo-link" aria-label="Max Prodigy, home"><Wordmark /></a>
+    <nav aria-label="Main" class="site-nav">
+      <a href="/#music">Music</a>
+      <a href="/behind-the-sound/" aria-current={current === 'bts' ? 'page' : undefined}>Behind the Sound</a>
+      <a href="/#visuals">Visuals</a>
+      <a href="/#story">Story</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a href={links.spotify} class="pill pill--light">Listen now
+      <span class="pill__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+    </a>
+  </div>
+</header>

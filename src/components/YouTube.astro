@@ -1,0 +1,27 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<button type="button" class="yt" data-yt={id} data-title={title} aria-label={`Play ${title}`}>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />
+  <span class="yt__play" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#0B0B0B"><path d="M7 4l13 8-13 8z" /></svg>
+  </span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.yt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.yt;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = btn.dataset.title || 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      const wrap = document.createElement('div');
+      wrap.className = 'yt';
+      wrap.appendChild(iframe);
+      btn.replaceWith(wrap);
+    }, { once: true });
+  });
+</script>

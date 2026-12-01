@@ -1,0 +1,20 @@
+---
+interface Props { height?: number; color?: string }
+const { height = 40, color = '#F5F3EF' } = Astro.props;
+const width = Math.round((height * 426) / 206);
+---
+<svg aria-hidden="true" width={width} height={height} viewBox="-2 -4 426 206">
+  <g fill={color}>
+    <polygon points="0,200 0,0 40,0 60,90 80,0 120,0 120,200 86,200 86,80 68,160 52,160 34,80 34,200" />
+    <g transform="translate(138,0)">
+      <circle cx="80" cy="19" r="17" />
+      <polygon points="62,42 90,42 40,200 2,200" />
+      <polygon points="46,108 120,108 132,200 100,200 90,136 50,136" />
+      <polygon points="80,42 146,42 146,56 76,56" />
+      <path d="M68 56 C44 52 30 40 34 14" fill="none" stroke={color} stroke-width="12" stroke-linecap="round" />
+      <ellipse cx="148" cy="49" rx="5" ry="14" />
+      <rect x="148" y="47" width="80" height="4" />
+    </g>
+    <polygon transform="translate(300,0)" points="0,0 40,0 58,62 76,0 116,0 80,100 116,200 76,200 58,138 40,200 0,200 36,100" />
+  </g>
+</svg>

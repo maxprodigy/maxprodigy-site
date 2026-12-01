@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const stories = (await getCollection('stories')).sort((a, b) => a.data.number - b.data.number);
+---
+<Base
+  title="Behind the Sound | Max Prodigy"
+  description="The process and the inspiration behind Max Prodigy's songs, told in his own words: Sankara, Better Man and Green Passport."
+  current="bts"
+>
+  <section class="wrap section" aria-labelledby="bts-title" style="padding-top: 40px">
+    <p class="eyebrow">Behind the Sound</p>
+    <h1 id="bts-title" class="display" style="margin-top: 12px; font-size: clamp(64px, 11vw, 160px)">Every song starts with a reason.</h1>
+    <p style="margin-top: 24px; max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--soft)">The process and the inspiration behind each record, told in my own words.</p>
+    <div class="cards">
+      {stories.map((s) => (
+        <a class="card" href={`/behind-the-sound/${s.id}/`}>
+          <img src={s.data.image} alt={s.data.imageAlt} loading="lazy" />
+          <p class="yr">#{String(s.data.number).padStart(2, '0')} · {s.data.year}</p>
+          <h2 style="margin-top: 6px; font-size: 22px; font-weight: 700">{s.data.title}</h2>
+          <p>{s.data.cardLine}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

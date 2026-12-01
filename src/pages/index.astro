@@ -1,0 +1,197 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import YouTube from '../components/YouTube.astro';
+import Fencer from '../components/Fencer.astro';
+import { site, links, releases, videos } from '../data/site';
+
+const stories = (await getCollection('stories')).sort((a, b) => a.data.number - b.data.number);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MusicGroup',
+    '@id': `${site.url}/#artist`,
+    name: 'Max Prodigy',
+    url: `${site.url}/`,
+    image: `${site.url}/images/portrait.webp`,
+    logo: `${site.url}/favicon.svg`,
+    description: site.description,
+    genre: ['Hip hop', 'Rap', 'Afropop', 'Afroswing'],
+    foundingLocation: { '@type': 'Place', name: 'Kigali, Rwanda' },
+    email: site.bookingEmail,
+    member: {
+      '@type': 'Person',
+      name: 'Peter Johnson',
+      alternateName: 'Max Prodigy',
+      nationality: 'Nigerian',
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'African Leadership University' },
+      sameAs: [site.grantSite],
+    },
+    sameAs: [
+      links.spotify,
+      links.appleMusic,
+      links.youtube,
+      links.instagram,
+      links.tiktok,
+      links.x,
+      links.siryus,
+    ],
+    track: releases
+      .filter((r) => r.type !== 'Feature')
+      .map((r) => ({ '@type': 'MusicRecording', name: r.title, datePublished: r.year })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Max Prodigy',
+    url: `${site.url}/`,
+  },
+];
+---
+<Base
+  title="Max Prodigy | Nigerian rapper, singer and songwriter in Kigali"
+  description={site.description}
+  schema={schema}
+>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <h1 class="hero__name display">Max Prodigy</h1>
+    <img
+      class="hero__img"
+      src="/images/hero-headshot.webp"
+      alt="Max Prodigy in a black mandarin-collar jacket"
+      width="1200"
+      height="1521"
+      fetchpriority="high"
+    />
+    <div class="hero__fade" aria-hidden="true"></div>
+    <div class="wrap hero__meta">
+      <div>
+        <strong>I make impactful music.</strong>
+        <p class="muted" style="margin-top: 6px; font-size: 14px">Northern Nigeria to Kigali.</p>
+      </div>
+      <div class="hero__right">
+        <p class="hero__kicker">New single</p>
+        <strong style="margin-top: 4px">Sankara</strong>
+        <a href="#music" class="muted" style="font-size: 14px">Stream it everywhere</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="strip" aria-label="Explore">
+    <div class="wrap strip__grid">
+      <a href="#music"><span class="num">#01</span><span class="lbl">Music</span></a>
+      <a href="/behind-the-sound/"><span class="num">#02</span><span class="lbl">Behind the Sound</span></a>
+      <a href="#visuals"><span class="num">#03</span><span class="lbl">Visuals</span></a>
+      <a href="#story"><span class="num">#04</span><span class="lbl">Story</span></a>
+    </div>
+  </nav>
+
+  <section id="music" class="wrap section" aria-labelledby="latest-h">
+    <div class="release">
+      <div class="release__media">
+        <video src="/media/sankara-artwork.mp4" autoplay muted loop playsinline aria-label="Animated cover artwork for Sankara"></video>
+      </div>
+      <div class="release__body">
+        <p class="eyebrow">Latest release</p>
+        <h2 id="latest-h" class="display">Sankara</h2>
+        <p class="lead">An Afro trap tribute to Thomas Sankara, released on 15 October 2026, the anniversary of his death. Produced by Kodi.</p>
+        <div class="btn-row">
+          <a class="pill pill--accent" href={links.spotify}>Spotify</a>
+          <a class="pill" href={links.appleMusic}>Apple Music</a>
+          <a class="pill" href="https://youtu.be/-OS4jnoMEtM">YouTube</a>
+        </div>
+        <a href="/behind-the-sound/sankara/" style="display: inline-block; margin-top: 28px; font-size: 15px; font-weight: 600">Read the story behind Sankara</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section section--tight-top" aria-labelledby="disco-h">
+    <div class="section-head" style="border-top: 1px solid var(--line); padding-top: 48px">
+      <h2 id="disco-h" class="display">Discography</h2>
+      <p class="muted">19 releases since 2020</p>
+    </div>
+    <ul class="disco">
+      {releases.map((r) => (
+        <li><span class="yr">{r.year}</span><span class="t">{r.title}</span><span class="ty">{r.type}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="bts-h">
+    <div class="wrap section">
+      <div class="bts-head">
+        <div style="flex: 1 1 420px">
+          <p class="eyebrow" style="font-size: 16px">Behind the Sound</p>
+          <h2 id="bts-h">Every song starts with a reason.</h2>
+        </div>
+        <div class="intro">
+          <p>The process and the inspiration behind each record, told in my own words.</p>
+          <a href="/behind-the-sound/" class="pill pill--accent" style="margin-top: 20px">All stories</a>
+        </div>
+      </div>
+      <div class="cards">
+        {stories.map((s) => (
+          <a class="card" href={`/behind-the-sound/${s.id}/`}>
+            <img src={s.data.image} alt={s.data.imageAlt} loading="lazy" />
+            <p class="yr">{s.data.year}</p>
+            <h3>{s.data.title}</h3>
+            <p>{s.data.cardLine}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="wrap section" aria-labelledby="story-h">
+    <div class="story-intro">
+      <img src="/images/seated.webp" alt="Max Prodigy seated in a black suit against a warm brown backdrop" loading="lazy" />
+      <div class="story-intro__body">
+        <p class="eyebrow">Story</p>
+        <h2 id="story-h">Where street storytelling meets melody.</h2>
+        <p class="copy">I'm Max Prodigy, a rapper, singer and songwriter from northern Nigeria, now based in Kigali. My music moves between rap, Afropop and Afroswing, but the genre isn't the point. The message is. I write about real life, growth and the things people feel but don't always say.</p>
+        <p class="copy" style="margin-top: 16px">I grew up on Dave, J. Cole and M.I Abaga, artists who made every word carry weight. Dream Killers was written during the EndSARS protests. Sankara honours a leader whose ideas still travel. Every record starts with a reason.</p>
+        <dl class="facts">
+          <div><dt>Management</dt><dd>SIRYUS A.M.</dd></div>
+          <div><dt>Distribution</dt><dd>The Orchard</dd></div>
+          <div><dt>Releases</dt><dd>19 since 2020</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section section--tight-top" aria-labelledby="fencer-h">
+    <div class="mark">
+      <Fencer />
+      <div class="mark__body">
+        <p class="eyebrow">The mark</p>
+        <h2 id="fencer-h">Why the fencer?</h2>
+        <p class="copy">I'm not a fencer. I just respect how they win. A bout can be decided in a fraction of a second, by whoever sees the opening and commits first. That's how I'm building: see the opportunity, move fast, deliver clean. The lunge in my logo is that moment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visuals" class="wrap section section--tight-top" aria-labelledby="vis-h">
+    <div class="section-head">
+      <h2 id="vis-h" class="display">Visuals</h2>
+      <a href={links.youtube} style="font-size: 15px; font-weight: 600">YouTube channel</a>
+    </div>
+    <div class="videos">
+      {videos.map((v) => (
+        <div>
+          <YouTube id={v.id} title={v.title} />
+          <div class="video-meta">
+            <p class="kind">{v.kind}</p>
+            <p class="ttl">{v.title}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="photos">
+      <img src="/images/live.webp" alt="Max Prodigy performing live in front of colourful paintings" loading="lazy" />
+      <img src="/images/chess-2.webp" alt="Max Prodigy making a move on a chessboard" loading="lazy" />
+      <img src="/images/hands.webp" alt="Max Prodigy in a cap, hands raised over his face" loading="lazy" />
+    </div>
+  </section>
+</Base>
